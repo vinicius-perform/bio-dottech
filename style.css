@@ -1,0 +1,490 @@
+/* ==========================================================================
+   DESIGN TOKENS & SYSTEM VARIABLES
+   ========================================================================== */
+:root {
+  /* Cores Base */
+  --color-white: #FFFFFF;
+  --color-offwhite: #F8F9FA;
+  --color-bg-light: #FBFBFC;
+  --color-gray-divider: #E5E7EB;
+  
+  /* Textos */
+  --color-text-dark: #111827;
+  --color-text-secondary: #374151;
+  --color-text-muted: #6B7280;
+
+  /* Cores de Acento das Marcas (Extraídas das logos reais) */
+  --brand-sales: #10B981;       /* Verde */
+  --brand-sales-bg: rgba(16, 185, 129, 0.08);
+  --brand-sales-border: rgba(16, 185, 129, 0.22);
+  --brand-sales-shadow: rgba(16, 185, 129, 0.05);
+
+  --brand-clinic: #3B82F6;      /* Azul */
+  --brand-clinic-bg: rgba(59, 130, 246, 0.08);
+  --brand-clinic-border: rgba(59, 130, 246, 0.22);
+  --brand-clinic-shadow: rgba(59, 130, 246, 0.05);
+
+  --brand-flows: #8B5CF6;       /* Roxo */
+  --brand-flows-bg: rgba(139, 92, 246, 0.08);
+  --brand-flows-border: rgba(139, 92, 246, 0.22);
+  --brand-flows-shadow: rgba(139, 92, 246, 0.05);
+
+  --brand-goals: #F97316;       /* Laranja */
+  --brand-goals-bg: rgba(249, 115, 22, 0.08);
+  --brand-goals-border: rgba(249, 115, 22, 0.22);
+  --brand-goals-shadow: rgba(249, 115, 22, 0.05);
+
+  /* Fontes */
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-display: 'Sora', var(--font-sans);
+
+  /* Sombras ultra-suaves para os cards e elementos */
+  --shadow-card: 0 10px 25px -5px rgba(0, 0, 0, 0.03), 0 8px 16px -6px rgba(0, 0, 0, 0.02);
+  --shadow-hover: 0 20px 35px -8px rgba(0, 0, 0, 0.06), 0 10px 20px -8px rgba(0, 0, 0, 0.03);
+}
+
+/* ==========================================================================
+   RESET CSS MODERNO
+   ========================================================================== */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--color-bg-light); /* Fundo off-white/gelo clean e sofisticado */
+  color: var(--color-text-dark);
+  line-height: 1.5;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+a {
+  text-decoration: none;
+  display: block;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* ==========================================================================
+   DECORATIVE BACKGROUND (Círculos esfumados cinza-gelo super sutis em CSS)
+   ========================================================================== */
+.bg-decorations {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.shape {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(100px);
+  opacity: 0.55;
+  background-color: #E2E8F0; /* Cinza claro suave */
+  will-change: transform;
+}
+
+/* Posicionados exatamente de acordo com a identidade sofisticada da DotTech */
+.shape-1 {
+  width: 320px;
+  height: 320px;
+  top: 5%;
+  left: -10%;
+  background: radial-gradient(circle, rgba(59, 130, 246, 0.08) 0%, rgba(255, 255, 255, 0) 70%); /* Sutil acento azul */
+}
+
+.shape-2 {
+  width: 380px;
+  height: 380px;
+  top: -5%;
+  right: -15%;
+  background: radial-gradient(circle, rgba(16, 185, 129, 0.06) 0%, rgba(255, 255, 255, 0) 70%); /* Sutil acento verde */
+}
+
+.shape-3 {
+  width: 300px;
+  height: 300px;
+  bottom: 25%;
+  right: -10%;
+  background: radial-gradient(circle, rgba(139, 92, 246, 0.05) 0%, rgba(255, 255, 255, 0) 70%); /* Sutil acento roxo */
+}
+
+.shape-grid {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  /* Textura de micro-pontos super sutil */
+  background-image: radial-gradient(rgba(0, 0, 0, 0.01) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* ==========================================================================
+   APP WRAPPER (Mobile centralizado)
+   ========================================================================== */
+.app-wrapper {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  max-width: 450px; /* Largura ideal baseada na imagem de referência */
+  margin: 0 auto;
+  padding: 44px 22px 52px;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ==========================================================================
+   HEADER / HERO SECTION
+   ========================================================================== */
+.hero {
+  text-align: center;
+  margin-bottom: 28px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.hero-logo-container {
+  width: 220px; /* Tamanho proporcional à logo na imagem */
+  margin-bottom: 16px;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  transition: transform 300ms ease;
+}
+
+.hero-logo-container:hover {
+  transform: scale(1.02);
+}
+
+.hero-logo {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  mix-blend-mode: multiply; /* Mescla a logo de forma invisível sobre o fundo geral do body */
+}
+
+.hero-title {
+  font-family: var(--font-sans);
+  font-size: 1.125rem; /* ~18px como na imagem */
+  font-weight: 500;
+  color: var(--color-text-dark);
+  letter-spacing: -0.01em;
+  margin-bottom: 16px;
+}
+
+/* Linha divisória horizontal sutil e cinza */
+.hero-divider {
+  width: 44px;
+  height: 1.5px;
+  background-color: #D1D5DB;
+  margin-bottom: 20px;
+  border-radius: 9999px;
+  opacity: 0.8;
+}
+
+.hero-subtitle {
+  font-size: 0.9rem;
+  color: var(--color-text-secondary);
+  line-height: 1.45;
+  max-width: 90%;
+  margin-bottom: 6px;
+}
+
+.hero-subtitle strong {
+  font-weight: 700;
+  color: var(--color-text-dark);
+}
+
+.hero-complement {
+  font-size: 0.9rem;
+  color: var(--color-text-muted);
+  line-height: 1.45;
+  font-weight: 400;
+  max-width: 90%;
+}
+
+/* ==========================================================================
+   PRODUCT CARDS (100% fiéis ao estilo clean sem setas)
+   ========================================================================== */
+.links-container {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.product-card {
+  background-color: var(--color-white);
+  border-radius: 16px; /* Bordas suaves e arredondadas */
+  padding: 12px 24px;
+  position: relative;
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: 
+    transform 300ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 300ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 300ms cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform, box-shadow;
+}
+
+/* Exibição proporcional e perfeita do logotipo + slogan embutido */
+.brand-logo-container {
+  width: 100%;
+  max-width: 215px; /* Garante que a imagem horizontal ocupe a largura ideal */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.brand-logo {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+/* Efeito de glow translúcido suave ao passar o mouse */
+.card-glow {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 300ms ease;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Estilos de borda e sombra no estado inicial por produto */
+.card-sales {
+  border: 1px solid var(--brand-sales-border);
+  box-shadow: 0 4px 18px var(--brand-sales-shadow);
+}
+.card-sales .card-glow {
+  background: radial-gradient(circle at 10% 20%, rgba(16, 185, 129, 0.05) 0%, transparent 60%);
+}
+
+.card-clinic {
+  border: 1px solid var(--brand-clinic-border);
+  box-shadow: 0 4px 18px var(--brand-clinic-shadow);
+}
+.card-clinic .card-glow {
+  background: radial-gradient(circle at 10% 20%, rgba(59, 130, 246, 0.05) 0%, transparent 60%);
+}
+
+.card-flows {
+  border: 1px solid var(--brand-flows-border);
+  box-shadow: 0 4px 18px var(--brand-flows-shadow);
+}
+.card-flows .card-glow {
+  background: radial-gradient(circle at 10% 20%, rgba(139, 92, 246, 0.05) 0%, transparent 60%);
+}
+
+.card-goals {
+  border: 1px solid var(--brand-goals-border);
+  box-shadow: 0 4px 18px var(--brand-goals-shadow);
+}
+.card-goals .card-glow {
+  background: radial-gradient(circle at 10% 20%, rgba(249, 115, 22, 0.05) 0%, transparent 60%);
+}
+
+/* Estados interativos (Hover e Active) */
+.product-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-hover);
+}
+
+.product-card:hover .card-glow {
+  opacity: 1;
+}
+
+.card-sales:hover { border-color: rgba(16, 185, 129, 0.6); }
+.card-clinic:hover { border-color: rgba(59, 130, 246, 0.6); }
+.card-flows:hover { border-color: rgba(139, 92, 246, 0.6); }
+.card-goals:hover { border-color: rgba(249, 115, 22, 0.6); }
+
+.product-card:active {
+  transform: scale(0.99) translateY(-1px);
+  box-shadow: var(--shadow-card);
+  transition: transform 120ms ease;
+}
+
+/* ==========================================================================
+   BENEFITS BAR (Design horizontal unificado idêntico à imagem)
+   ========================================================================== */
+.benefits-section {
+  margin-bottom: 24px;
+}
+
+.benefits-bar {
+  background-color: #F3F4F6; /* Tom cinza suave como na imagem */
+  border: 1px solid rgba(229, 231, 235, 0.8);
+  border-radius: 18px;
+  padding: 10px 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.015);
+}
+
+.benefit-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: 1;
+  justify-content: center;
+}
+
+.benefit-icon-circle {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.benefit-svg {
+  width: 13px;
+  height: 13px;
+}
+
+.benefit-text {
+  font-size: 0.775rem; /* Fonte proporcional e compacta */
+  font-weight: 500;
+  color: #1F2937;
+}
+
+/* Divisor vertical '|' sutil cinza */
+.benefit-divider {
+  color: #D1D5DB;
+  font-size: 0.825rem;
+  font-weight: 300;
+  pointer-events: none;
+  opacity: 0.7;
+}
+
+/* Paletas e Acentos de cada Benefício */
+.b-sales-circle {
+  background-color: var(--brand-sales-bg);
+  color: var(--brand-sales);
+}
+
+.b-clinic-circle {
+  background-color: var(--brand-clinic-bg);
+  color: var(--brand-clinic);
+}
+
+.b-flows-circle {
+  background-color: var(--brand-flows-bg);
+  color: var(--brand-flows);
+}
+
+.b-goals-circle {
+  background-color: var(--brand-goals-bg);
+  color: var(--brand-goals);
+}
+
+/* ==========================================================================
+   CLOSING FOOTER (Frase Final com Escudo de Sucesso)
+   ========================================================================== */
+.closing-footer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding-top: 4px;
+}
+
+.closing-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.verified-shield-icon {
+  width: 18px;
+  height: 18px;
+  color: #4B5563; /* Cor cinza escura elegante */
+}
+
+.closing-text {
+  font-size: 0.85rem;
+  color: #374151;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+/* ==========================================================================
+   MEDIA QUERIES / RESPONSIVIDADE
+   ========================================================================== */
+@media (max-width: 480px) {
+  .app-wrapper {
+    padding: 32px 14px 44px;
+  }
+  
+  .hero-logo-container {
+    width: 190px;
+  }
+  
+  .hero-title {
+    font-size: 1.05rem;
+  }
+  
+  .product-card {
+    padding: 10px 18px;
+    border-radius: 12px;
+  }
+  
+  .brand-logo-container {
+    max-width: 185px;
+  }
+  
+  .benefits-bar {
+    padding: 8px 6px;
+    border-radius: 14px;
+  }
+  
+  .benefit-item {
+    gap: 4px;
+  }
+  
+  .benefit-icon-circle {
+    width: 20px;
+    height: 20px;
+  }
+  
+  .benefit-svg {
+    width: 11px;
+    height: 11px;
+  }
+  
+  .benefit-text {
+    font-size: 0.7rem;
+  }
+  
+  .benefit-divider {
+    font-size: 0.75rem;
+  }
+}
